@@ -1,4 +1,4 @@
-# .CLI_games
+# CLI_games
 
 Tres juegos sencillos para jugar en la terminal. Solo usan Python 3 y la librería estándar (`random`); no hay dependencias ni instalación.
 
@@ -35,7 +35,7 @@ python3 par_impar.py
 Desde otra carpeta:
 
 ```bash
-python3 /home/tirso/.CLI_games/adivina_numero.py
+python3 /home/tirso/CLI_games/adivina_numero.py
 ```
 
 ## Comprobación rápida
