@@ -1,12 +1,18 @@
-# proyectos_python
+# .CLI_games
 
-Proyectos pequeños en Python. Por ahora contiene un juego de terminal.
+Tres juegos sencillos para jugar en la terminal. Solo usan Python 3 y la librería estándar (`random`); no hay dependencias ni instalación.
 
-## adivina_numero.py
+## Juegos
 
-El ordenador piensa un número y tú intentas adivinarlo. Si se acaban los intentos, pierdes; al final se muestra el marcador de partidas ganadas y perdidas.
+| Juego | Archivo | Cómo jugar |
+| --- | --- | --- |
+| Adivina el número | `adivina_numero.py` | Adivina un número entre 1 y el límite del modo elegido. |
+| Piedra, papel o tijera | `piedra_papel_tijera.py` | Elige 1/2/3 o escribe el nombre; la máquina elige al azar. |
+| Par o impar | `par_impar.py` | Elige par o impar y un número del 1 al 10; gana si la suma coincide. |
 
-### Modos
+Los tres llevan marcador y preguntan al final si quieres jugar otra vez (`s/n`).
+
+### Modos de `adivina_numero.py`
 
 | Modo | Opción | Rango | Intentos |
 | --- | --- | --- | --- |
@@ -16,8 +22,24 @@ El ordenador piensa un número y tú intentas adivinarlo. Si se acaban los inten
 | Master | `4` o `master` | 1-80 | 8 |
 | Pro | `5` o `pro` | 1-100 | 9 |
 
-También se puede escribir el rango, por ejemplo `1,20`, o `salir` para terminar.
+También se puede escribir el rango, por ejemplo `1,20`, o `salir` para terminar. Tras cada intento el juego indica si el número es mayor o menor.
 
-Tras cada intento el juego indica si el número es mayor o menor. Después de cada partida pregunta si quieres jugar otra vez (`s/n`).
+## Uso
 
+```bash
+python3 adivina_numero.py
+python3 piedra_papel_tijera.py
+python3 par_impar.py
+```
 
+Desde otra carpeta:
+
+```bash
+python3 /home/tirso/.CLI_games/adivina_numero.py
+```
+
+## Comprobación rápida
+
+```bash
+python3 -m py_compile adivina_numero.py piedra_papel_tijera.py par_impar.py
+```
