@@ -20,22 +20,4 @@ También se puede escribir el rango, por ejemplo `1,20`, o `salir` para terminar
 
 Tras cada intento el juego indica si el número es mayor o menor. Después de cada partida pregunta si quieres jugar otra vez (`s/n`).
 
-## Uso
 
-Requiere Python 3. No hay dependencias ni instalación.
-
-```bash
-python3 adivina_numero.py
-```
-
-Desde otra carpeta:
-
-```bash
-python3 /ruta/a/proyectos_python/adivina_numero.py
-```
-
-## Comprobación rápida
-
-```bash
-python3 -m py_compile adivina_numero.py
-```
