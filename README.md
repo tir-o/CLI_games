@@ -24,22 +24,4 @@ Los tres llevan marcador y preguntan al final si quieres jugar otra vez (`s/n`).
 
 También se puede escribir el rango, por ejemplo `1,20`, o `salir` para terminar. Tras cada intento el juego indica si el número es mayor o menor.
 
-## Uso
 
-```bash
-python3 adivina_numero.py
-python3 piedra_papel_tijera.py
-python3 par_impar.py
-```
-
-Desde otra carpeta:
-
-```bash
-python3 /home/tirso/CLI_games/adivina_numero.py
-```
-
-## Comprobación rápida
-
-```bash
-python3 -m py_compile adivina_numero.py piedra_papel_tijera.py par_impar.py
-```
