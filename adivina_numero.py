@@ -3,6 +3,7 @@ import random
 def menu():
     print("Adivina el numero")
     print("Juego sencillo CLI")
+    print("0. Como se juega (reglas)")
     print("Modos:")
     print("1. Facil (1,20)")
     print("2. Medio (1,40)")
@@ -11,6 +12,23 @@ def menu():
     print("5. Pro (1,100)")
     print("6. Salir")
     print("Tambien vale escribir el nombre o el rango, por ejemplo: facil o 1,20")
+
+# Reglas completas del juego
+def reglas():
+    print("--- Como se juega ---")
+    print("El ordenador piensa un numero secreto y tu tienes que adivinarlo.")
+    print("Elige un modo escribiendo 1-5, su nombre o un rango como 1,20.")
+    print("Cuanto mas alto es el modo, mas grande es el rango y mas intentos tienes:")
+    print("facil 1-20 (5 intentos), medio 1-40 (6), dificil 1-60 (7),")
+    print("master 1-80 (8) y pro 1-100 (9).")
+    print("En cada intento escribe un numero del rango. Si te pasas, te diremos")
+    print("que el numero es mas pequeno; si te quedas corto, que es mas grande.")
+    print("Ganas si aciertas antes de agotar los intentos; si no, se revela el numero.")
+    print("El marcador suma una victoria o una derrota por cada partida.")
+    print("Al terminar escribe s para jugar otra vez o n para salir.")
+    print("Tambien puedes escribir salir en el menu, o 0 para volver a ver esto.")
+    print("---------------------")
+
 # Marcador de partidas
 ganadas = 0
 perdidas = 0
@@ -20,9 +38,14 @@ while True:
     menu()
     # Leemos el modo como texto para aceptar "1", "facil" o "1,20"
     respuesta = input("Que modo quieres: ").strip().lower()
-    respuesta = respuesta.replace("á", "a").replace("í", "i")
+    respuesta = respuesta.replace("á", "a").replace("í", "i").replace("ó", "o")
     # Quitamos comas, puntos y guiones: "1,20" o "1-20" pasan a ser "120"
     compacta = respuesta.replace(",", "").replace(".", "").replace("-", "").replace(" ", "")
+
+    if respuesta == "0" or respuesta == "como se juega" or respuesta == "reglas" or respuesta == "ayuda":
+        reglas()
+        print("")
+        continue
 
     if respuesta == "6" or respuesta == "salir":
         modo = 6

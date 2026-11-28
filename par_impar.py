@@ -6,6 +6,22 @@ def menu():
     print("Elige par (p) o impar (i)")
     print("Di un numero del 1 al 10; la maquina tambien elige uno del 1 al 10")
     print("Si la suma es de lo que elegiste, ganas")
+    print("Escribe 'como se juega' para ver las reglas completas")
+
+# Reglas completas del juego
+def reglas():
+    print("--- Como se juega ---")
+    print("Tu eliges par (p) o impar (i) y escribes un numero del 1 al 10.")
+    print("La maquina elige otro numero del 1 al 10 al azar.")
+    print("Se suman los dos numeros: si el total es de lo que elegiste, ganas.")
+    print("Un numero es par si se divide entre 2 sin resto (2, 4, 6, 8, 10).")
+    print("Es impar si sobra 1 al dividirlo entre 2 (1, 3, 5, 7, 9).")
+    print("Ejemplo: tu 4 + maquina 7 = 11, que es impar; gana quien eligio impar.")
+    print("El marcador acumula victorias y derrotas de todas las partidas.")
+    print("Al terminar escribe s para jugar otra vez o n para salir.")
+    print("Escribe 'como se juega' en el menu para volver a ver esto.")
+    print("---------------------")
+
 # Marcador de partidas
 ganadas = 0
 perdidas = 0
@@ -14,6 +30,12 @@ perdidas = 0
 while True:
     menu()
     respuesta = input("Par o impar (p/i): ").strip().lower()
+    respuesta = respuesta.replace("ó", "o")
+
+    if respuesta == "como se juega" or respuesta == "reglas" or respuesta == "ayuda":
+        reglas()
+        print("")
+        continue
 
     if respuesta == "p" or respuesta == "par":
         elegido = "par"
@@ -24,12 +46,7 @@ while True:
         print("")
         continue
 
-    try:
-        numero = int(input("Di un numero del 1 al 10: "))
-    except ValueError:
-        print("Escribe un numero entero")
-        print("")
-        continue
+    numero = int(input("Di un numero del 1 al 10: "))
 
     if numero < 1 or numero > 10:
         print("El numero debe estar entre 1 y 10")
